@@ -476,7 +476,7 @@ async function refreshNotifBtn(){const btn=document.getElementById('notifBtn'),n
 if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){btn.textContent='الإشعارات مش مدعومة على المتصفح ده';btn.disabled=true;if(note)note.textContent='جرب تفتح التطبيق من Chrome وتضيفه للشاشة الرئيسية.';return}
 if(Notification.permission==='denied'){btn.textContent='الإشعارات مقفولة من إعدادات المتصفح';if(note)note.textContent='افتح إعدادات الموقع في Chrome واسمح بالإشعارات، وبعدين ارجع دوس تفعيل.';return}
 try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();
-if(sub&&Notification.permission==='granted'){btn.textContent='✓ الإشعارات مفعلة';btn.classList.add('on');if(note)note.textContent='هتوصلك إشعارات الـTimer وتذكيرات المذاكرة وتنبيهات الدكاترة.'}
+if(sub&&Notification.permission==='granted'){btn.style.display='none';if(note)note.style.display='none'}
 else{btn.textContent='🔔 تفعيل الإشعارات';btn.classList.remove('on')}}catch(e){}}
 async function enableNotifications(){const btn=document.getElementById('notifBtn'),note=document.getElementById('notifNote');
 try{
@@ -490,8 +490,7 @@ let sub=await reg.pushManager.getSubscription();
 if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8Array(VAPID_PUBLIC_KEY)});
 const res=await fetch(NOTIF_WORKER+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});
 if(!res.ok)throw new Error('server '+res.status);
-btn.textContent='✓ الإشعارات مفعلة';btn.classList.add('on');
-if(note)note.textContent='تمام يا بيبو، الإشعارات اتفعلت على الجهاز ده ✅';
+btn.style.display='none';if(note)note.style.display='none';
 }catch(e){btn.textContent='🔔 تفعيل الإشعارات';if(note)note.textContent='حصلت مشكلة في التفعيل، جرب تاني. ولو لسه، ضيف التطبيق للشاشة الرئيسية من Chrome وافتحه منها ودوس تفعيل.'}}
 
 /* ===== Admin: send notifications ===== */
