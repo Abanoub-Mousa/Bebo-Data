@@ -55,6 +55,7 @@ a{color:inherit;text-decoration:none}button,input{font-family:inherit}.wrap{max-
 .download-strip{display:flex;align-items:center;justify-content:center;gap:8px;background:#151515;border:1px solid var(--c);border-radius:999px;padding:8px 14px;margin:12px 0;font-size:13px;font-weight:900}
 .lecture-strip{display:flex;align-items:center;gap:10px;background:#151515;border:1px solid #333;border-right:4px solid var(--c);border-radius:16px;padding:10px 12px}.lecture-badge{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}.lecture-strip .grow{flex:1;min-width:0}.lecture-strip b{display:block;text-align:left;font-size:14px;line-height:1.45}.lecture-strip small{color:#aaa;font-weight:800}.lecture-strip .dl{font-size:18px}
 main{padding-bottom:150px!important}
+.timer-lecture-btn{display:block;width:100%;margin:14px 0;background:linear-gradient(135deg,#e11d2e,#7f1d1d);color:#fff;border:0;border-radius:999px;padding:13px;font-size:16px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
@@ -108,6 +109,7 @@ app.innerHTML=header()+`<a class="back" href="#/subject/${encodeURIComponent(s.n
 <div class="lecture-head"><h1>L${l.n}</h1><button class="bell" onclick="showLectureAlerts(${l.n})" aria-label="تنبيهات المحاضرة">🔔</button></div>
 <p dir="ltr" style="text-align:left;color:#bbb;font-weight:800;line-height:1.7">${l.title}<br><span style="color:#888">${s.short} · Week ${l.week}</span></p>
 <div class="actions">${[['studied','ذاكرتها'],['reviewed','راجعتها'],['solved','حليتها']].map(([k,t])=>`<button class="action ${progress[l.id][k]?'on':''}" data-k="${k}">${progress[l.id][k]?'✓ ':''}${t}</button>`).join('')}</div>
+<button class="timer-lecture-btn" onclick="openTimerForLecture(${l.n})">⏱ Timer — ابدأ مذاكرة المحاضرة دي</button>
 <div class="tabs">${['file','الأسئلة','الكاردز','شرح بال AI'].map((t,i)=>`<button class="tab ${i==0?'active':''}" data-tab="${t}">${t}</button>`).join('')}</div>
 <div id="panel"><a class="card" style="--c:${s.color}" href="${l.file}" target="_blank"><h3>file</h3><p>افتح ملف المحاضرة L${l.n} لوحده.</p></a></div><div id="modal"></div>`;
 document.querySelectorAll('.action').forEach(b=>b.onclick=()=>{progress[l.id][b.dataset.k]=!progress[l.id][b.dataset.k];saveProgress();lecturePage(n)});
@@ -142,10 +144,11 @@ function durAr(ms){let m=mins(ms);if(m<1)return 'أقل من دقيقة';const h
 function durEn(ms){let m=mins(ms);if(m===0)return 'zero minutes';const h=Math.floor(m/60);m%=60;const words=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];const num=n=>words[n]||n;let out=[];if(h)out.push(num(h)+(h===1?' hour':' hours'));if(m)out.push(num(m)+(m===1?' minute':' minutes'));return out.join(' ')}
 function cairoTime(ms){return new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms))}
 function cairoDate(ms){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms))}
-function lectureTitle(raw){const m=String(raw).match(/[0-9٠-٩]{1,2}/);if(!m)return raw;const n=parseInt(m[0].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));return deptMap[n]?`Lecture ${n} ${deptMap[n]}`:raw}
+function lectureTitle(raw){const m=String(raw).match(/[0-9٠-٩]{1,2}/);if(!m)return raw;const n=parseInt(m[0].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));const l=lectureData.find(x=>x.n===n);if(l)return `L${n} ${l.subject} — ${l.title}`;return deptMap[n]?`Lecture ${n} ${deptMap[n]}`:raw}
+function openTimerForLecture(n){localStorage.setItem('bebo-data-pending-lecture',String(n));location.hash='#/timer'}
 function phaseMs(t,now=Date.now()){let prep=t.prepMs,actual=t.actualMs;if(t.running){if(t.phase==='prep')prep+=now-t.segmentStartMs;else actual+=now-t.segmentStartMs}return{prep,actual,total:prep+actual}}
 function currentLapMs(t,now=Date.now()){const p=phaseMs(t,now);const cur=t.phase==='prep'?p.prep:p.actual;return Math.max(0,cur-t.lapBaseMs)}
-function startTimer(phase){const input=document.getElementById('lectureInput');const raw=input.value.trim();if(!raw){document.getElementById('timerError').textContent='اكتب رقم المحاضرة الأول';return}
+function startTimer(phase){const input=document.getElementById('lectureInput');const pending=localStorage.getItem('bebo-data-pending-lecture');if(input&&pending){input.value=pending;localStorage.removeItem('bebo-data-pending-lecture');const l=lectureData.find(x=>x.n==pending);const prev=document.getElementById('lecturePreview');if(prev&&l)prev.textContent=`L${l.n} ${l.subject} — ${l.title}`}const raw=input.value.trim();if(!raw){document.getElementById('timerError').textContent='اكتب رقم المحاضرة الأول';return}
 timer={lecture:lectureTitle(raw),raw,phase,running:true,segmentStartMs:Date.now(),prepMs:0,actualMs:0,pauseStartMs:null,lastPauseMs:0,pauses:[],startedAtMs:Date.now(),lapBaseMs:0,lapCount:0,lapDurationsMs:[]};summary=null;confirmAction='';saveTimer();timerPage()}
 function pauseTimer(){if(!timer||!timer.running)return;const now=Date.now(),p=phaseMs(timer,now);timer.prepMs=p.prep;timer.actualMs=p.actual;timer.running=false;timer.pauseStartMs=now;saveTimer();timerPage()}
 function resumeTimer(){if(!timer||timer.running)return;const now=Date.now();if(timer.pauseStartMs){timer.pauses.push({start:timer.pauseStartMs,end:now});timer.lastPauseMs=now-timer.pauseStartMs}timer.pauseStartMs=null;timer.running=true;timer.segmentStartMs=now;saveTimer();timerPage()}
