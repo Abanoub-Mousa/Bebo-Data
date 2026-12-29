@@ -128,7 +128,7 @@ function subjectSquare(s){const ls=lectures(s),done=ls.filter(l=>progress[l.id]?
 function home(){const total=totalLectures(),done=doneCount(),left=total-done,pct=total?Math.round(done/total*100):0;
 app.innerHTML=header()+`<section class="achievement"><div class="achievement-top"><div><small>تقدمك في البلوك</small><div class="pct">${pct}%</div></div><div class="ring" style="background:conic-gradient(#a3e635 ${pct}%,#333 0)"><div dir="ltr">${done}/${total}</div></div></div><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div><div class="achievement-nums"><div><b>${total}</b><span>الكل</span></div><div><b style="color:#a3e635">${done}</b><span>ذاكرت</span></div><div><b style="color:#ff2e3e">${left}</b><span>فاضللك</span></div></div></section>
 <div class="section"><h2>المواد</h2><span>اختار وابدأ</span></div><section class="subjects">${subjects.map(subjectSquare).join('')}</section>
-<div class="section"><h2>التنبيهات</h2></div><a class="card alert-card" style="--c:#facc15" href="#/alerts"><span class="bell">🔔</span><span class="grow"><h3>تنبيهات الدكاترة</h3><p>كل تنبيهات الدكاترة هتتجمع هنا.</p></span></a><button class="notif-btn" id="notifBtn" onclick="enableNotifications()">🔔 تفعيل الإشعارات</button><p class="notif-note" id="notifNote">إشعارات الـTimer وتذكيرات المذاكرة وتنبيهات الدكاترة، حتى والتطبيق مقفول.</p>
+<div class="section"><h2>التنبيهات</h2></div><a class="card alert-card" style="--c:#facc15" href="#/alerts"><span class="bell">🔔</span><span class="grow"><h3>تنبيهات الدكاترة</h3><p>كل تنبيهات الدكاترة هتتجمع هنا.</p></span></a><button class="notif-btn" id="notifBtn" onclick="enableNotifications()">🔔 تفعيل الإشعارات</button><a class="notif-btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="#/admin">📣 إدارة الإشعارات</a><p class="notif-note" id="notifNote">إشعارات الـTimer وتذكيرات المذاكرة وتنبيهات الدكاترة، حتى والتطبيق مقفول.</p>
 <div class="section"><h2>قسم الملفات</h2></div><a class="card" style="--c:#00c2ff" href="#/files"><h3>ملفات المحاضرات</h3><p>متقسمة حسب الأسابيع والمحاضرات والمواد، وفيه قسم لملفات GD.</p></a>
 <div class="section"><h2>موديلات 3D</h2></div><a class="card" style="--c:#e11d2e" href="#/models"><h3>موديلات تشريح 3D</h3><p>7 موديلات تفاعلية: الغدد الصماء، الدرقية، الكظرية والبنكرياس، الجهاز التناسلي، والحوض وقاع الحوض.</p></a>`;refreshNotifBtn()}
 function subjectsPage(){app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>المواد</h1></section><section class="subjects">${subjects.map(subjectSquare).join('')}</section>`}
@@ -366,7 +366,7 @@ function questionsPage(){const cats=[['Quizzes & Formative','#e11d2e'],['GDs','#
 app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>الأسئلة</h1></section><section class="grid2">${cats.map(([t,c])=>`<a class="card" style="--c:${c}" href="#/${t==='mistakes'?'mistakes':'questions'}"><h3>${t}</h3><p>${t==='mistakes'?'أخطاء الحل متقسمة quiz وGD وexam':'هنضيف الأسئلة هنا'}</p></a>`).join('')}</section>`}
 function mistakesPage(){const groups=['quiz','GD','exam'];
 app.innerHTML=header()+`<a class="back" href="#/questions">← الأسئلة</a><section class="hero"><h1>mistakes</h1><p>كل الأسئلة اللي غلطت فيها هتتجمع هنا.</p></section><section class="grid">${groups.map(g=>{const items=mistakes.filter(m=>m.type===g);return `<div class="card" style="--c:#ff4d6d"><h3>${g}</h3><p>${items.length?items.length+' سؤال غلط':'لسه مفيش أخطاء هنا.'}</p></div>`}).join('')}</section>`}
-function alertsPage(){app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>التنبيهات</h1><p>تنبيهات الدكاترة هتظهر هنا أول ما نضيفها.</p></section><div class="empty">لسه مفيش تنبيهات متسجلة.</div><button class="notif-btn" id="notifBtn" onclick="enableNotifications()">🔔 تفعيل الإشعارات</button><p class="notif-note" id="notifNote"></p>`;refreshNotifBtn()}
+function alertsPage(){app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>التنبيهات</h1><p>تنبيهات الدكاترة هتظهر هنا أول ما نضيفها.</p></section><div class="empty">لسه مفيش تنبيهات متسجلة.</div><button class="notif-btn" id="notifBtn" onclick="enableNotifications()">🔔 تفعيل الإشعارات</button><a class="notif-btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="#/admin">📣 إدارة الإشعارات</a><p class="notif-note" id="notifNote"></p>`;refreshNotifBtn()}
 function progressPage(){const total=totalLectures(),done=doneCount(),left=total-done,pct=Math.round(done/total*100);
 app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>تقدمك</h1><p>ذاكرت ${done} من ${total} محاضرة.</p><div class="progress"><div class="bar" style="width:${pct}%"></div></div></section><section class="counts"><div class="count done"><b>${done}</b><span>ذاكرت</span></div><div class="count left"><b>${left}</b><span>فاضللك</span></div></section><div class="section"><h2>المواد</h2></div><section class="subjects">${subjects.map(subjectSquare).join('')}</section>`}
 /* Timer */
@@ -494,15 +494,15 @@ btn.style.display='none';if(note)note.style.display='none';
 }catch(e){btn.textContent='🔔 تفعيل الإشعارات';if(note)note.textContent='حصلت مشكلة في التفعيل، جرب تاني. ولو لسه، ضيف التطبيق للشاشة الرئيسية من Chrome وافتحه منها ودوس تفعيل.'}}
 
 /* ===== Admin: send notifications ===== */
-function adminPage(){const saved=localStorage.getItem('bebo-data-admin-secret')||'';
+function adminPage(){
 app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>إدارة الإشعارات</h1><p>ابعت إشعار لكل اللي مفعلين الإشعارات، دلوقتي أو في معاد.</p></section>
 <div class="empty" style="text-align:right">
 <label>كود الإدارة السري</label>
-<input id="adminSecret" type="password" value="${saved.replace(/"/g,'&quot;')}" placeholder="ADMIN_SECRET" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
+<input id="adminSecret" type="password" placeholder="ADMIN_SECRET" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
 <label>عنوان الإشعار</label>
 <input id="adminTitle" type="text" placeholder="Bebo Data 🔔" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
 <label>نص الإشعار</label>
-<textarea id="adminBody" rows="3" placeholder="اصحى يا لا" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box"></textarea>
+<textarea id="adminBody" rows="3" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box"></textarea>
 <label>معاد الإرسال (اختياري، سيبه فاضي للإرسال دلوقتي)</label>
 <input id="adminAt" type="datetime-local" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
 <button class="notif-btn" onclick="sendAdminNotification()">📣 إرسال الإشعار</button>
@@ -514,7 +514,6 @@ const body=document.getElementById('adminBody').value.trim();
 const at=document.getElementById('adminAt').value;
 if(!secret){note.textContent='حط كود الإدارة السري الأول.';return}
 if(!body){note.textContent='اكتب نص الإشعار الأول.';return}
-localStorage.setItem('bebo-data-admin-secret',secret);
 note.textContent='جاري الإرسال...';
 try{const payload={title,body};let path='/send';
 if(at){payload.at=new Date(at).toISOString();path='/reminders'}
