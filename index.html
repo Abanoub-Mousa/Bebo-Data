@@ -59,7 +59,7 @@ main{padding-bottom:150px!important}
 .timer-lecture-btn{display:block;width:100%;margin:14px 0;background:linear-gradient(135deg,#e11d2e,#7f1d1d);color:#fff;border:0;border-radius:999px;padding:13px;font-size:16px;font-weight:900;cursor:pointer}
 
 /* 3D models + lecture voice */
-.model-wrap{position:relative;background:radial-gradient(circle at 50% 35%,#1c1c22,#0a0a0c 75%);border:1px solid #333;border-radius:26px;overflow:hidden}
+.model-wrap{position:relative;background:radial-gradient(circle at 50% 32%,#2a2f3a,#12141a 55%,#08090c 100%);border:1px solid #333;border-radius:26px;overflow:hidden}
 .model-canvas{display:block;width:100%;height:min(62vh,520px);cursor:grab}
 .model-canvas:active{cursor:grabbing}
 .model-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -188,7 +188,7 @@ box.innerHTML=`<div class="model-wrap"><canvas class="model-canvas"></canvas><di
 <div class="model-tools">
 <button data-act="front">Front view</button><button data-act="labels" class="on">Labels</button>
 <button data-act="spin">Turn</button><button data-act="zin">Bigger +</button><button data-act="zout">Smaller −</button></div>
-<p class="model-hint">اسحب للتدوير · قرّب بإصبعين للتكبير · دوس على أي جزء تعرف اسمه</p>
+<p class="model-hint">اسحب للتدوير · إصبعين للتكبير والتحريك · دوس مرتين للتكبير على جزء · دوس على أي جزء تعرف اسمه</p>
 <div class="model-structs"></div>
 <p class="model-credit" dir="ltr">3D model: ${m.credit}</p>`;
 const canvas=box.querySelector('.model-canvas'),labelsBox=box.querySelector('.model-labels'),
@@ -220,15 +220,23 @@ vp[i*3]=-(x-center[0])*scale;vp[i*3+1]=(z-center[2])*scale;vp[i*3+2]=-(y-center[
 vn[i*3]=-norQ[i*3]/127;vn[i*3+1]=norQ[i*3+2]/127;vn[i*3+2]=-norQ[i*3+1]/127}
 const ctr=[-(s.center[0]-center[0])*scale,(s.center[2]-center[2])*scale,-(s.center[1]-center[1])*scale];
 return{name:s.name,color:hexRgb(s.color),opacity:s.opacity,pos:vp,nor:vn,idx,center:ctr,nt:s.nt}});
-const gl=canvas.getContext('webgl',{antialias:true,alpha:true});
+const gl=canvas.getContext('webgl',{antialias:true,alpha:true,powerPreference:'high-performance'});
 if(!gl){box.querySelector('.model-wrap').innerHTML='<div class="empty">المتصفح ده مش داعم عرض 3D.</div>';return}
 const vs=`attribute vec3 p;attribute vec3 n;uniform mat4 mvp;uniform mat3 nm;varying vec3 vn;varying vec3 vp;
 void main(){vn=nm*n;vec4 w=mvp*vec4(p,1.0);vp=w.xyz;gl_Position=w;}`;
-const fs=`precision mediump float;uniform vec3 col;uniform float alpha;uniform float dim;varying vec3 vn;varying vec3 vp;
+const fs=`precision highp float;uniform vec3 col;uniform float alpha;uniform float dim;varying vec3 vn;varying vec3 vp;
 void main(){vec3 N=normalize(vn);if(!gl_FrontFacing)N=-N;
-vec3 L=normalize(vec3(0.4,0.7,0.8));vec3 L2=normalize(vec3(-0.6,-0.2,0.5));
-float d=max(dot(N,L),0.0)*0.75+max(dot(N,L2),0.0)*0.25;
-vec3 c=col*(0.32+0.85*d);c=mix(c,vec3(0.35),dim*0.75);
+vec3 V=vec3(0.0,0.0,1.0);
+vec3 L=normalize(vec3(0.45,0.75,0.85));vec3 L2=normalize(vec3(-0.65,0.15,0.55));vec3 L3=normalize(vec3(0.1,-0.7,0.45));
+float wrap1=clamp((dot(N,L)+0.45)/1.45,0.0,1.0);
+float d=wrap1*0.78+max(dot(N,L2),0.0)*0.30+max(dot(N,L3),0.0)*0.14;
+vec3 hemi=mix(vec3(0.10,0.09,0.11),vec3(0.34,0.36,0.42),N.y*0.5+0.5);
+vec3 H=normalize(L+V);float spec=pow(max(dot(N,H),0.0),64.0)*0.42;
+vec3 H2=normalize(L2+V);float spec2=pow(max(dot(N,H2),0.0),28.0)*0.14;
+float fres=pow(1.0-max(dot(N,V),0.0),3.0);
+vec3 c=col*(hemi+vec3(1.02,0.98,0.94)*d)+vec3(spec+spec2)+fres*vec3(0.30,0.36,0.48)*0.55;
+c=c/(c+vec3(0.55))*1.55;
+c=mix(c,vec3(0.32),dim*0.75);
 gl_FragColor=vec4(c,alpha);}`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s}
 const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
@@ -259,7 +267,7 @@ function draw(){
 const dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
 if(canvas.width!==w*dpr||canvas.height!==h*dpr){canvas.width=w*dpr;canvas.height=h*dpr}
 gl.viewport(0,0,canvas.width,canvas.height);
-gl.clearColor(0.05,0.05,0.06,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 yaw+=(tYaw-yaw)*0.22;pitch+=(tPitch-pitch)*0.22;zoom+=(tZoom-zoom)*0.22;panX+=(tPanX-panX)*0.25;panY+=(tPanY-panY)*0.25;
 if(pointers.size===0&&(Math.abs(velYaw)>0.0004||Math.abs(velPitch)>0.0004)){tYaw+=velYaw;tPitch=Math.max(-1.45,Math.min(1.45,tPitch+velPitch));velYaw*=0.94;velPitch*=0.94}
