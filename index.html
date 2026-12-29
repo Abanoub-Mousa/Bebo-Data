@@ -74,7 +74,7 @@ const lectureData=[
 [17,'Pathology','Thyroid Carcinoma and Parathyroid Pathology',2,33],[18,'Pharmacology','Thyroid and Parathyroid Pharmacology I',2,37],
 [19,'Pharmacology','Thyroid and Parathyroid Pharmacology II',2,45],[20,'Anatomy','Anatomy of Adrenal Glands',2,51],
 [21,'Histology','Histology of Adrenal Gland and Endocrine Pancreas',2,57],[22,'Physiology','Normal Function of Adrenal Gland I',2,65],
-[23,'Physiology','Normal Function of Adrenal Gland II',2,69]].map(([n,subject,title,week,page])=>({id:'L'+n,n,subject,title,week,page,file:'files/week-'+week+'.pdf#page='+page}));
+[23,'Physiology','Normal Function of Adrenal Gland II',2,69]].map(([n,subject,title,week,page])=>({id:'L'+n,n,subject,title,week,page,file:'files/lectures/L'+n+'.pdf'}));
 const lectureAlerts={};
 const app=document.getElementById('app');
 let progress=JSON.parse(localStorage.getItem('bebo-data-progress')||'{}');
@@ -94,7 +94,7 @@ app.innerHTML=header()+`<section class="stats"><div class="stat"><b>${total}</b>
 <div class="section"><h2>قسم الملفات</h2></div><a class="card" style="--c:#00c2ff" href="#/files"><h3>ملفات المحاضرات</h3><p>متقسمة حسب الأسابيع والمحاضرات والمواد، وفيه قسم لملفات GD.</p></a>`}
 function subjectsPage(){app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>المواد</h1></section><section class="subjects">${subjects.map(subjectSquare).join('')}</section>`}
 function subjectPage(name){const s=subjects.find(x=>x.name===name);if(!s)return home();
-app.innerHTML=header()+`<a class="back" href="#/subjects">← المواد</a><section class="hero"><h1>${s.name}</h1><p>${lectures(s).length} محاضرات</p></section><input class="search" id="q" placeholder="ابحث برقم المحاضرة..."><div style="height:14px"></div><section class="grid" id="list"></section>`;
+app.innerHTML=header()+`<a class="back" href="#/subjects">← المواد</a><section class="hero"><h1>${s.name}</h1><p>${lectures(s).length} محاضرات</p></section>${lectures(s).length?`<a class="card" style="--c:${s.color};margin-bottom:14px" href="files/subjects/${s.short}.pdf" download><h3>تحميل ملف ${s.short} كله</h3><p>كل محاضرات المادة في فايل واحد.</p></a>`:''}<input class="search" id="q" placeholder="ابحث برقم المحاضرة..."><div style="height:14px"></div><section class="grid" id="list"></section>`;
 const list=document.getElementById('list'),q=document.getElementById('q');
 function draw(){const v=q.value.trim();list.innerHTML=lectures(s).filter(l=>!v||String(l.n).includes(v)).map(l=>`<a class="card" style="--c:${s.color}" href="#/lecture/${l.n}"><h3 dir="ltr">L${l.n}</h3><p dir="ltr" style="text-align:left">${l.title}</p><p>file · الأسئلة · الكاردز · شرح بال AI</p><div class="meta"><span class="chip">${progress[l.id]?.studied?'✓ ذاكرتها':'لسه ما ذاكرتهاش'}</span></div></a>`).join('')||'<div class="empty">مفيش محاضرة بالرقم ده.</div>'}
 q.oninput=draw;draw()}
@@ -104,16 +104,16 @@ app.innerHTML=header()+`<a class="back" href="#/subject/${encodeURIComponent(s.n
 <p dir="ltr" style="text-align:left;color:#bbb;font-weight:800;line-height:1.7">${l.title}<br><span style="color:#888">${s.short} · Week ${l.week}</span></p>
 <div class="actions">${[['studied','ذاكرتها'],['reviewed','راجعتها'],['solved','حليتها']].map(([k,t])=>`<button class="action ${progress[l.id][k]?'on':''}" data-k="${k}">${progress[l.id][k]?'✓ ':''}${t}</button>`).join('')}</div>
 <div class="tabs">${['file','الأسئلة','الكاردز','شرح بال AI'].map((t,i)=>`<button class="tab ${i==0?'active':''}" data-tab="${t}">${t}</button>`).join('')}</div>
-<div id="panel"><a class="card" style="--c:${s.color}" href="${l.file}" target="_blank"><h3>file</h3><p>افتح ملف المحاضرة من Week ${l.week}، صفحة ${l.page}.</p></a></div><div id="modal"></div>`;
+<div id="panel"><a class="card" style="--c:${s.color}" href="${l.file}" target="_blank"><h3>file</h3><p>افتح ملف المحاضرة L${l.n} لوحده.</p></a></div><div id="modal"></div>`;
 document.querySelectorAll('.action').forEach(b=>b.onclick=()=>{progress[l.id][b.dataset.k]=!progress[l.id][b.dataset.k];saveProgress();lecturePage(n)});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-document.getElementById('panel').innerHTML=b.dataset.tab==='file'?`<a class="card" style="--c:${s.color}" href="${l.file}" target="_blank"><h3>file</h3><p>افتح ملف المحاضرة من Week ${l.week}، صفحة ${l.page}.</p></a>`:`<div class="empty">قسم ${b.dataset.tab} جاهز، وهنضيف محتوى المحاضرة هنا.</div>`})}
+document.getElementById('panel').innerHTML=b.dataset.tab==='file'?`<a class="card" style="--c:${s.color}" href="${l.file}" target="_blank"><h3>file</h3><p>افتح ملف المحاضرة L${l.n} لوحده.</p></a>`:`<div class="empty">قسم ${b.dataset.tab} جاهز، وهنضيف محتوى المحاضرة هنا.</div>`})}
 function showLectureAlerts(n){const items=lectureAlerts[n]||[];document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)this.remove()"><div class="dialog"><div class="dialog-head"><h2>تنبيهات L${n}</h2><button class="close" onclick="document.getElementById('modal').innerHTML=''">✕</button></div>${items.length?items.map(x=>`<div class="card" style="--c:#facc15;margin-top:12px"><p>${x}</p></div>`).join(''):'<div class="empty">المحاضرة دي ملهاش تنبيهات لحد دلوقتي.</div>'}</div></div>`}
 function filesPage(view='weeks'){const tabs=[['weeks','حسب الأسابيع'],['lectures','حسب المحاضرات'],['subjects','حسب المواد'],['gd','ملفات GD']];
 let body='';
-if(view==='weeks'){body=[1,2].map(w=>`<a class="card" style="--c:#00c2ff" href="files/week-${w}.pdf" target="_blank"><h3>Week ${w}</h3><p>${lectureData.filter(l=>l.week===w).map(l=>'L'+l.n).join(' · ')}</p></a>`).join('')}
+if(view==='weeks'){body=[1,2].map(w=>`<a class="card" style="--c:#00c2ff" href="files/week-${w}.pdf" download><h3>تحميل Week ${w} كله</h3><p>${lectureData.filter(l=>l.week===w).map(l=>'L'+l.n).join(' · ')}</p></a>`).join('')}
 else if(view==='lectures'){body=lectureData.map(l=>`<a class="card" style="--c:#a3e635" href="${l.file}" target="_blank"><h3 dir="ltr">L${l.n}</h3><p dir="ltr" style="text-align:left">${l.title}</p></a>`).join('')}
-else if(view==='subjects'){body=subjects.map(s=>`<div class="card" style="--c:${s.color}"><h3>${s.short}</h3><p>${lectures(s).length?lectures(s).map(l=>`<a href="${l.file}" target="_blank" dir="ltr">L${l.n}</a>`).join(' · '):'لسه مفيش محاضرات'}</p></div>`).join('')}
+else if(view==='subjects'){body=subjects.map(s=>`<div class="card" style="--c:${s.color}"><h3>${s.short}</h3>${lectures(s).length?`<a class="card" style="--c:${s.color};margin-top:10px" href="files/subjects/${s.short}.pdf" download><h3>تحميل ملف ${s.short} كله</h3><p>كل محاضرات المادة في فايل واحد.</p></a>`:''}${lectures(s).length?lectures(s).map(l=>`<a class="card" style="--c:${s.color};margin-top:10px" href="${l.file}" target="_blank"><h3 dir="ltr">L${l.n}</h3><p dir="ltr" style="text-align:left">${l.title}</p></a>`).join(''):'<p>لسه مفيش محاضرات</p>'}</div>`).join('')}
 else{body='<div class="empty">ملفات GD هتظهر هنا أول ما تبعتها.</div>'}
 app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>قسم الملفات</h1></section><div class="tabs">${tabs.map(([k,t])=>`<button class="tab ${view===k?'active':''}" onclick="filesPage('${k}')">${t}</button>`).join('')}</div><section class="grid">${body}</section>`}
 function questionsPage(){const cats=[['Quizzes & Formative','#e11d2e'],['GDs','#a3e635'],['Past-Year Exams','#facc15'],['Custom Exam','#00c2ff'],['mistakes','#ff4d6d']];
