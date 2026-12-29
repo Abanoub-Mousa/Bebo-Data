@@ -194,13 +194,13 @@ box.innerHTML=`<div class="model-wrap"><canvas class="model-canvas"></canvas><di
 const canvas=box.querySelector('.model-canvas'),labelsBox=box.querySelector('.model-labels'),
 nameBox=box.querySelector('.model-name'),loadBox=box.querySelector('.model-loading'),
 structsBox=box.querySelector('.model-structs');
-const script=document.createElement('script');script.src='models/'+m.id+'.js';
+const script=document.createElement('script');script.src='models/'+m.id+'.js?v=3';
 script.onerror=()=>{loadBox.textContent='الموديل ما اتحمّلش، جرّب تاني.'};
-script.onload=()=>{try{initViewer()}catch(e){loadBox.textContent='حصلت مشكلة في عرض الموديل.'}};
+script.onload=()=>{try{initViewer()}catch(e){loadBox.textContent='حصلت مشكلة في عرض الموديل: '+(e&&e.message||e);box.querySelector('.model-wrap').appendChild(loadBox)}};
 document.head.appendChild(script);
 function initViewer(){
 const data=window.__beboModel;if(!data||data.id!==m.id){loadBox.textContent='الموديل ما اتحمّلش، جرّب تاني.';return}
-loadBox.remove();
+loadBox.style.display='none';
 const center=[0,1,2].map(i=>(data.lo[i]+data.hi[i])/2);
 const span=Math.max(...[0,1,2].map(i=>data.hi[i]-data.lo[i]))||1;
 const scale=2/span;
