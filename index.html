@@ -494,15 +494,15 @@ btn.style.display='none';if(note)note.style.display='none';
 }catch(e){btn.textContent='🔔 تفعيل الإشعارات';if(note)note.textContent='حصلت مشكلة في التفعيل، جرب تاني. ولو لسه، ضيف التطبيق للشاشة الرئيسية من Chrome وافتحه منها ودوس تفعيل.'}}
 
 /* ===== Admin: send notifications ===== */
-function adminPage(){
+function adminPage(){const savedSecret=localStorage.getItem('bebo-data-admin-secret')||'';const savedTitle=localStorage.getItem('bebo-data-admin-title')||'';const savedBody=localStorage.getItem('bebo-data-admin-body')||'';
 app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>إدارة الإشعارات</h1><p>ابعت إشعار لكل اللي مفعلين الإشعارات، دلوقتي أو في معاد.</p></section>
 <div class="empty" style="text-align:right">
 <label>كود الإدارة السري</label>
-<input id="adminSecret" type="password" placeholder="ADMIN_SECRET" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
+<input id="adminSecret" type="password" value="${savedSecret.replace(/"/g,'&quot;')}" placeholder="ADMIN_SECRET" oninput="localStorage.setItem('bebo-data-admin-secret',this.value)" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
 <label>عنوان الإشعار</label>
-<input id="adminTitle" type="text" placeholder="Bebo Data 🔔" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
+<input id="adminTitle" type="text" value="${savedTitle.replace(/"/g,'&quot;')}" placeholder="Bebo Data 🔔" oninput="localStorage.setItem('bebo-data-admin-title',this.value)" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
 <label>نص الإشعار</label>
-<textarea id="adminBody" rows="3" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box"></textarea>
+<textarea id="adminBody" rows="3" oninput="localStorage.setItem('bebo-data-admin-body',this.value)" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">${savedBody.replace(/</g,'&lt;')}</textarea>
 <label>معاد الإرسال (اختياري، سيبه فاضي للإرسال دلوقتي)</label>
 <input id="adminAt" type="datetime-local" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
 <button class="notif-btn" onclick="sendAdminNotification()">📣 إرسال الإشعار</button>
