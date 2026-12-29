@@ -89,6 +89,8 @@ main{padding-bottom:150px!important}.copyright{text-align:center;color:#888;font
 .notif-btn{display:block;width:100%;margin:12px 0 0;background:linear-gradient(135deg,#facc15,#f59e0b);color:#111;border:0;border-radius:999px;padding:14px;font-size:16px;font-weight:900;cursor:pointer}
 .notif-btn.on{background:#151515;color:#a3e635;border:1px solid #a3e635}
 .notif-note{color:#999;font-weight:800;text-align:center;margin:8px 0 0;line-height:1.8}
+.img-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.img-card{background:#121214;border:1px solid #2a2a30;border-radius:18px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:#fff}.img-card img{width:100%;height:150px;object-fit:cover;display:block;background:#fff}.img-card b{display:block;padding:10px 12px 2px;font-size:13px;line-height:1.5}.img-card small{display:block;padding:0 12px 10px;color:#999;font-weight:700;font-size:11px;line-height:1.6}
+.img-view{position:fixed;inset:0;background:#000e;z-index:40;overflow:auto;padding:16px}.img-view img{width:100%;border-radius:16px;background:#fff}.img-view h3{margin:14px 0 6px}.img-view p{color:#bbb;line-height:1.8;font-weight:700}.img-view small{color:#888}
 </style>
 </head>
 <body>
@@ -144,7 +146,7 @@ app.innerHTML=header()+`<a class="back" href="#/subject/${encodeURIComponent(s.n
 <p dir="ltr" style="text-align:left;color:#bbb;font-weight:800;line-height:1.7">${l.title}<br><span style="color:#888">${s.short} · Week ${l.week}</span></p>
 <div class="actions">${[['studied','ذاكرتها'],['reviewed','راجعتها'],['solved','حليتها']].map(([k,t])=>`<button class="action ${progress[l.id][k]?'on':''}" data-k="${k}">${progress[l.id][k]?'✓ ':''}${t}</button>`).join('')}</div>
 <button class="timer-lecture-btn" onclick="openTimerForLecture(${l.n})">⏱ Timer — ابدأ مذاكرة المحاضرة دي</button>
-<div class="tabs">${['file','مصادر الشرح','شرح بال voice','شرح بال AI','تفريغ الريكورد',...(lectureModel[l.n]?['3D']:[]),'الأسئلة','الكاردز'].map((t,i)=>`<button class="tab ${i==0?'active':''}" data-tab="${t}">${t==='3D'?'3D model':t}</button>`).join('')}</div>
+<div class="tabs">${['file','مصادر الشرح','شرح بال voice','شرح بال AI','تفريغ الريكورد','الصور',...(lectureModel[l.n]?['3D']:[]),'الأسئلة','الكاردز'].map((t,i)=>`<button class="tab ${i==0?'active':''}" data-tab="${t}">${t==='3D'?'3D model':t}</button>`).join('')}</div>
 <div id="panel"><a class="card" style="--c:${s.color}" href="${l.file}" target="_blank"><h3>file</h3><p>افتح ملف المحاضرة L${l.n} لوحده.</p></a></div><div id="modal"></div>`;
 document.querySelectorAll('.action').forEach(b=>b.onclick=()=>{progress[l.id][b.dataset.k]=!progress[l.id][b.dataset.k];saveProgress();lecturePage(n)});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
@@ -155,7 +157,12 @@ else if(b.dataset.tab==='مصادر الشرح'){const srcs=lectureSources[l.n]|
 else if(b.dataset.tab==='شرح بال voice'){const v=lectureVoice[l.n];panel.innerHTML=v?`<div class="voice-card"><h3>🎙 شرح بال voice — L${l.n}</h3><p>تسجيل المحاضرة الصوتي، اسمعه من هنا على طول.</p><audio controls preload="metadata" src="${v}"></audio><br><a class="voice-dl" href="${v}" download>⬇ تحميل الـvoice</a></div>`:'<div class="empty">لسه ما اتضافش voice للمحاضرة دي</div>'}
 else if(b.dataset.tab==='تفريغ الريكورد'){const t=lectureTranscripts[l.n];panel.innerHTML=t?`<a class="card" style="--c:${s.color}" href="${t}" target="_blank"><h3>📄 تفريغ الريكورد — L${l.n}</h3><p>افتح ملف PDF تفريغ تسجيل المحاضرة.</p></a><br><a class="voice-dl" href="${t}" download>⬇ تحميل التفريغ</a>`:'<div class="empty">لسه ما اتضافش تفريغ للمحاضرة دي</div>'}
 else if(b.dataset.tab==='شرح بال AI'){panel.innerHTML='<div class="empty">بنحمّل الشرح...</div>';loadAIExplanation(l.n,panel)}
+else if(b.dataset.tab==='الصور'){panel.innerHTML='<div class="empty">بنحمّل الصور...</div>';loadLectureImages(l.n,panel)}
 else panel.innerHTML=`<div class="empty">قسم ${b.dataset.tab} جاهز، وهنضيف محتوى المحاضرة هنا.</div>`})}
+function loadLectureImages(n,panel){const render=()=>{const imgs=(window.lectureImages||{})[n]||[];panel.innerHTML=imgs.length?`<p style="color:#bbb;font-weight:800;margin:2px 0 12px">${imgs.length} صورة للمحاضرة دي — دوس على أي صورة تكبر</p><div class="img-grid">${imgs.map((x,i)=>`<button class="img-card" onclick="viewLectureImage(${n},${i})"><img loading="lazy" src="files/images/L${n}/${x.f}" alt=""><b dir="ltr">${x.t}</b><small dir="ltr">${x.c||''}</small></button>`).join('')}</div>`:'<div class="empty">لسه مفيش صور للمحاضرة دي</div>'};
+if(window.lectureImages){render();return}
+const sc=document.createElement('script');sc.src='images-data.js';sc.onload=render;sc.onerror=render;document.head.appendChild(sc)}
+function viewLectureImage(n,i){const x=((window.lectureImages||{})[n]||[])[i];if(!x)return;document.getElementById('modal').innerHTML=`<div class="img-view"><button class="close" onclick="document.getElementById('modal').innerHTML=''">✕</button><img src="files/images/L${n}/${x.f}" alt=""><h3 dir="ltr" style="text-align:left">${x.t}</h3><p dir="ltr" style="text-align:left">${x.c||''}</p><small dir="ltr">${x.cr||''}</small></div>`;window.scrollTo(0,0)}
 function loadAIExplanation(n,panel){const render=()=>{const pages=(window.lectureAI||{})[n];panel.innerHTML=pages&&pages.length?pages.map(x=>`<section class="ai-page"><h3>صفحة ${x.page} — ${x.title}</h3>${x.html}</section>`).join(''):'<div class="empty">لسه ما اتضافش شرح بال AI للمحاضرة دي</div>'};
 if((window.lectureAI||{})[n]){render();return}
 const sc=document.createElement('script');sc.src='explanations/L'+n+'.js';sc.onload=render;sc.onerror=render;document.head.appendChild(sc)}
