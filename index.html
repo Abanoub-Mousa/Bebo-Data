@@ -49,6 +49,11 @@ a{color:inherit;text-decoration:none}button,input{font-family:inherit}.wrap{max-
 .alert-card{display:flex;align-items:center;gap:15px}.alert-card .grow{flex:1}
 .lecture-head{display:flex;align-items:center;justify-content:space-between;direction:ltr}.lecture-head h1{margin:0;font-size:38px}
 .done-num{color:#ff2e3e;font-weight:900}
+.achievement{background:#151515;border:1px solid #333;border-radius:26px;padding:18px;margin-top:8px}.achievement-top{display:flex;justify-content:space-between;align-items:center}.achievement small{color:#aaa;font-weight:800}.achievement .pct{font-size:38px;font-weight:900;line-height:1.1}.ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}.ring>div{width:62px;height:62px;border-radius:50%;background:#111;display:grid;place-items:center;font-weight:900}.achievement .bar-wrap{height:12px;background:#2a2a2a;border-radius:999px;margin-top:16px;overflow:hidden}.achievement .bar-fill{height:100%;background:linear-gradient(90deg,#e11d2e,#facc15,#a3e635);border-radius:999px}.achievement-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;text-align:center}.achievement-nums div{background:#101010;border-radius:14px;padding:10px}.achievement-nums span{display:block;color:#aaa;font-size:13px;font-weight:800}
+.subjects{direction:ltr}.subject{direction:rtl}
+.subject-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 4px}.subject-head h1{font-size:34px;margin:0}.search-btn{width:44px;height:44px;border-radius:50%;border:1px solid #333;background:#151515;color:#fff;font-size:20px;cursor:pointer;flex:0 0 auto}
+.download-strip{display:flex;align-items:center;justify-content:center;gap:8px;background:#151515;border:1px solid var(--c);border-radius:999px;padding:8px 14px;margin:12px 0;font-size:13px;font-weight:900}
+.lecture-strip{display:flex;align-items:center;gap:10px;background:#151515;border:1px solid #333;border-right:4px solid var(--c);border-radius:16px;padding:10px 12px}.lecture-badge{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}.lecture-strip .grow{flex:1;min-width:0}.lecture-strip b{display:block;text-align:left;font-size:14px;line-height:1.45}.lecture-strip small{color:#aaa;font-weight:800}.lecture-strip .dl{font-size:18px}
 </style>
 </head>
 <body>
@@ -58,10 +63,10 @@ a{color:inherit;text-decoration:none}button,input{font-family:inherit}.wrap{max-
 </nav>
 <script>
 const subjects=[
-{name:'Anatomy',short:'Anatomy',color:'#e11d2e'},{name:'Pharmacology',short:'Pharma',color:'#a3e635'},
-{name:'Parasitology',short:'Para',color:'#00c2ff'},{name:'Pathology',short:'Patho',color:'#ff4d6d'},
-{name:'Microbiology',short:'Micro',color:'#9b5cff'},{name:'Histology',short:'Histo',color:'#ff8a00'},
-{name:'Physiology',short:'Physiology',color:'#00e676'},{name:'Biochemistry',short:'Bio',color:'#facc15'}];
+{name:'Anatomy',short:'Anatomy',color:'#e11d2e'},{name:'Histology',short:'Histo',color:'#ff8a00'},
+{name:'Biochemistry',short:'Bio',color:'#facc15'},{name:'Physiology',short:'Physiology',color:'#00e676'},
+{name:'Microbiology',short:'Micro',color:'#9b5cff'},{name:'Parasitology',short:'Para',color:'#00c2ff'},
+{name:'Pharmacology',short:'Pharma',color:'#a3e635'},{name:'Pathology',short:'Patho',color:'#ff4d6d'}];
 const lectureData=[
 [1,'Anatomy','Anatomy of the Endocrine Glands',1,3],[2,'Histology','Overview of the Histology of Endocrine Glands & Histology of the Pituitary Gland',1,9],
 [3,'Biochemistry','Signal Transduction and Mechanism of Action of Hormones',1,24],[4,'Physiology','Endocrine Introduction',1,37],
@@ -86,17 +91,16 @@ function doneCount(){return lectureData.filter(l=>progress[l.id]?.studied).lengt
 function header(){return `<div class="top"><div class="logo">Bebo <span>Data</span></div><div class="pill">ERD Block</div></div>`}
 function subjectSquare(s){const ls=lectures(s),done=ls.filter(l=>progress[l.id]?.studied).length;return `<a class="subject" style="--c:${s.color}" href="#/subject/${encodeURIComponent(s.name)}"><h3>${s.short}</h3><p dir="ltr"><span class="done-num">${done}</span> / ${ls.length}</p></a>`}
 function home(){const total=totalLectures(),done=doneCount(),left=total-done,pct=total?Math.round(done/total*100):0;
-app.innerHTML=header()+`<section class="stats"><div class="stat"><b>${total}</b><span>محاضرة</span></div><div class="stat"><b>${pct}%</b><span>تقدمك</span></div></section>
-<div class="progress"><div class="bar" style="width:${pct}%"></div></div>
-<section class="counts"><div class="count done"><b>${done}</b><span>ذاكرت</span></div><div class="count left"><b>${left}</b><span>فاضللك</span></div></section>
+app.innerHTML=header()+`<section class="achievement"><div class="achievement-top"><div><small>تقدمك في البلوك</small><div class="pct">${pct}%</div></div><div class="ring" style="background:conic-gradient(#a3e635 ${pct}%,#333 0)"><div dir="ltr">${done}/${total}</div></div></div><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div><div class="achievement-nums"><div><b>${total}</b><span>الكل</span></div><div><b style="color:#a3e635">${done}</b><span>ذاكرت</span></div><div><b style="color:#ff2e3e">${left}</b><span>فاضللك</span></div></div></section>
 <div class="section"><h2>المواد</h2><span>اختار وابدأ</span></div><section class="subjects">${subjects.map(subjectSquare).join('')}</section>
 <div class="section"><h2>التنبيهات</h2></div><a class="card alert-card" style="--c:#facc15" href="#/alerts"><span class="bell">🔔</span><span class="grow"><h3>تنبيهات الدكاترة</h3><p>كل تنبيهات الدكاترة هتتجمع هنا.</p></span></a>
 <div class="section"><h2>قسم الملفات</h2></div><a class="card" style="--c:#00c2ff" href="#/files"><h3>ملفات المحاضرات</h3><p>متقسمة حسب الأسابيع والمحاضرات والمواد، وفيه قسم لملفات GD.</p></a>`}
 function subjectsPage(){app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><section class="hero"><h1>المواد</h1></section><section class="subjects">${subjects.map(subjectSquare).join('')}</section>`}
-function subjectPage(name){const s=subjects.find(x=>x.name===name);if(!s)return home();
-app.innerHTML=header()+`<a class="back" href="#/subjects">← المواد</a><section class="hero"><h1>${s.name}</h1><p>${lectures(s).length} محاضرات</p></section>${lectures(s).length?`<a class="card" style="--c:${s.color};margin-bottom:14px" href="files/subjects/${s.short}.pdf" download><h3>تحميل ملف ${s.short} كله</h3><p>كل محاضرات المادة في فايل واحد.</p></a>`:''}<input class="search" id="q" placeholder="ابحث برقم المحاضرة..."><div style="height:14px"></div><section class="grid" id="list"></section>`;
-const list=document.getElementById('list'),q=document.getElementById('q');
-function draw(){const v=q.value.trim();list.innerHTML=lectures(s).filter(l=>!v||String(l.n).includes(v)).map(l=>`<a class="card" style="--c:${s.color}" href="#/lecture/${l.n}"><h3 dir="ltr">L${l.n}</h3><p dir="ltr" style="text-align:left">${l.title}</p><p>file · الأسئلة · الكاردز · شرح بال AI</p><div class="meta"><span class="chip">${progress[l.id]?.studied?'✓ ذاكرتها':'لسه ما ذاكرتهاش'}</span></div></a>`).join('')||'<div class="empty">مفيش محاضرة بالرقم ده.</div>'}
+function subjectPage(name){const s=subjects.find(x=>x.name===name);if(!s)return home();const ls=lectures(s),done=ls.filter(l=>progress[l.id]?.studied).length;
+app.innerHTML=header()+`<a class="back" href="#/subjects">← المواد</a><div class="subject-head" dir="ltr"><h1>${s.short}</h1><button class="search-btn" id="searchBtn" aria-label="بحث برقم المحاضرة">🔍</button></div><p style="color:#bbb;font-weight:800;margin:4px 0">${ls.length} محاضرات · ذاكرت ${done}</p>${ls.length?`<a class="download-strip" style="--c:${s.color}" href="files/subjects/${s.short}.pdf" download><span>⬇</span><span>تحميل ملف ${s.short} كله</span></a>`:''}<div id="searchBox" style="display:none;margin-bottom:12px"><input class="search" id="q" inputmode="numeric" placeholder="ابحث برقم المحاضرة..."></div><section class="grid" id="list" style="gap:10px"></section>`;
+const list=document.getElementById('list'),q=document.getElementById('q'),box=document.getElementById('searchBox');
+document.getElementById('searchBtn').onclick=()=>{box.style.display=box.style.display==='none'?'block':'none';if(box.style.display==='block')q.focus()};
+function draw(){const v=q.value.trim();list.innerHTML=ls.filter(l=>!v||String(l.n).includes(v)).map(l=>`<a class="lecture-strip" style="--c:${s.color}" href="#/lecture/${l.n}"><span class="lecture-badge" dir="ltr">L${l.n}</span><span class="grow"><b dir="ltr">${l.title}</b><small>Week ${l.week} · ${progress[l.id]?.studied?'✓ ذاكرتها':'لسه ما ذاكرتهاش'}</small></span></a>`).join('')||'<div class="empty">مفيش محاضرة بالرقم ده.</div>'}
 q.oninput=draw;draw()}
 function lecturePage(n){const l=lectureData.find(x=>x.n==n);if(!l)return home();const s=subjects.find(x=>x.name===l.subject);progress[l.id]=progress[l.id]||{};
 app.innerHTML=header()+`<a class="back" href="#/subject/${encodeURIComponent(s.name)}">← ${s.short}</a>
