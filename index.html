@@ -270,7 +270,7 @@ gl.viewport(0,0,canvas.width,canvas.height);
 gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 yaw+=(tYaw-yaw)*0.22;pitch+=(tPitch-pitch)*0.22;zoom+=(tZoom-zoom)*0.22;panX+=(tPanX-panX)*0.25;panY+=(tPanY-panY)*0.25;
-if(pointers.size===0&&(Math.abs(velYaw)>0.0004||Math.abs(velPitch)>0.0004)){tYaw+=velYaw;tPitch=Math.max(-1.45,Math.min(1.45,tPitch+velPitch));velYaw*=0.94;velPitch*=0.94}
+if(typeof pointers!=='undefined'&&pointers.size===0&&(Math.abs(velYaw)>0.0004||Math.abs(velPitch)>0.0004)){tYaw+=velYaw;tPitch=Math.max(-1.45,Math.min(1.45,tPitch+velPitch));velYaw*=0.94;velPitch*=0.94}
 const mt=matrices();
 gl.uniformMatrix4fv(uMvp,false,mt.MVP);
 gl.uniformMatrix3fv(uNm,false,new Float32Array([mt.R[0],mt.R[3],mt.R[6],mt.R[1],mt.R[4],mt.R[7],mt.R[2],mt.R[5],mt.R[8]]));
