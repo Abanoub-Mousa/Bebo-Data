@@ -248,7 +248,7 @@ structs.forEach(s=>{
 s.pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,s.pb);gl.bufferData(gl.ARRAY_BUFFER,s.pos,gl.STATIC_DRAW);
 s.nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,s.nb);gl.bufferData(gl.ARRAY_BUFFER,s.nor,gl.STATIC_DRAW);
 s.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,s.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,s.idx,gl.STATIC_DRAW)});
-let yaw=0,pitch=0.12,zoom=1,spin=false,labelsOn=true,selected=-1,panX=0,panY=0,tYaw=0,tPitch=0.12,tZoom=1,tPanX=0,tPanY=0,velYaw=0,velPitch=0;const pointers=new Map();
+let yaw=0,pitch=0.12,zoom=1.55,spin=false,labelsOn=true,selected=-1,panX=0,panY=0,tYaw=0,tPitch=0.12,tZoom=1.55,tPanX=0,tPanY=0,velYaw=0,velPitch=0;const pointers=new Map();
 function matrices(){
 const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
 const R=[cy,0,sy, sp*sy,cp,-sp*cy, -cp*sy,sp,cp*cy]; /* rows: Rx(pitch)*Ry(yaw) */
@@ -302,7 +302,7 @@ structsBox.innerHTML=structs.map((s,i)=>`<button dir="ltr"><i style="background:
 structsBox.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>select(i));
 box.querySelectorAll('.model-tools button').forEach(b=>b.onclick=()=>{
 const a=b.dataset.act;
-if(a==='front'){tYaw=0;tPitch=0.12;tZoom=1;tPanX=0;tPanY=0;velYaw=velPitch=0}
+if(a==='front'){tYaw=0;tPitch=0.12;tZoom=1.55;tPanX=0;tPanY=0;velYaw=velPitch=0}
 if(a==='labels'){labelsOn=!labelsOn;b.classList.toggle('on',labelsOn)}
 if(a==='spin'){spin=!spin;b.classList.toggle('on',spin)}
 if(a==='zin')tZoom=Math.min(6,tZoom*1.3);
@@ -335,7 +335,7 @@ if(wasTap){const now=Date.now();
 if(lastTapPos&&now-lastTapAt<350&&Math.hypot(e.clientX-lastTapPos[0],e.clientY-lastTapPos[1])<40){
 const rect=canvas.getBoundingClientRect();
 const nx=(e.clientX-rect.left)/rect.width-0.5,ny=(e.clientY-rect.top)/rect.height-0.5;
-if(tZoom>2.2){tZoom=1;tPanX=0;tPanY=0}else{tZoom=Math.min(6,tZoom*2.2);tPanX-=nx*1.6;tPanY+=ny*1.6}
+if(tZoom>3.2){tZoom=1.55;tPanX=0;tPanY=0}else{tZoom=Math.min(6,tZoom*2.2);tPanX-=nx*1.6;tPanY+=ny*1.6}
 lastTapAt=0;lastTapPos=null}
 else{lastTapAt=now;lastTapPos=[e.clientX,e.clientY];pick(e)}}}
 canvas.addEventListener('pointerup',endPointer);
