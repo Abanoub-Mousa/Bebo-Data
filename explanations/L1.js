@@ -1,10 +1,11 @@
+/* شرح بال AI: .imp = مهم بالأحمر، .focus = نقطة تركيز. طبقة «ركز على إيه» من أسئلة GD/Quiz/Formative/سنوات سابقة هتتضاف لاحقًا لكل صفحة بعد إضافة ملفات الأسئلة. */
 window.lectureAI=window.lectureAI||{};
 window.lectureAI[1]=[
 {page:1,title:'Anatomy of the Endocrine Glands — البداية والـ Endocrine System',html:`
 <p>هنمشي صفحة صفحة من أول المحاضرة، ونشرح كل جزء كويس وببساطة.</p>
 <h4>يعني إيه؟</h4>
 <p class="term" dir="ltr">Endocrine Glands</p>
-<p>دي غدد صماء، يعني غدد ملهاش قناة تطلع منها إفرازها، فبتطلع الهرمون على الدم على طول.</p>
+<p>دي غدد صماء، يعني غدد <span class="imp">ملهاش قناة</span> تطلع منها إفرازها، فبتطلع الهرمون <span class="imp">على الدم على طول</span>.</p>
 <p>المحاضرة دي Anatomy، يعني هنهتم بمكان كل غدة وعلاقاتها والدم اللي بيغذيها وتكوينها، وهنركز النهارده على غدة واحدة بالتفصيل.</p>
 <h4>المطلوب منك في المحاضرة دي</h4>
 <p>1) تعدّد الـ endocrine glands كلها.</p>
@@ -14,7 +15,7 @@ window.lectureAI[1]=[
 <h4>الـ Endocrine System بيتكون من إيه؟</h4>
 <p class="term" dir="ltr">1) Primary Endocrine Glands</p>
 <p>دي الغدد الصماء الأساسية، شغلها الأساسي إنها تطلع هرمونات على الدم مباشرة.</p>
-<p>وهم أربعة:</p>
+<p>وهم <span class="imp">أربعة</span>:</p>
 <p class="term" dir="ltr">Pituitary gland</p>
 <p>الغدة النخامية، ودي بطلة المحاضرة دي.</p>
 <p class="term" dir="ltr">Thyroid gland</p>
@@ -108,15 +109,17 @@ window.lectureAI[1]=[
 <p class="term" dir="ltr">Function</p>
 <p>وظيفتها إنها بتتسمى:</p>
 <p class="term" dir="ltr">Master endocrine gland</p>
-<p>يعني الغدة الصماء الرئيسية، لأن هرموناتها بتتحكم في نشاط باقي الغدد الصماء. عشان كده هي الـ master بتاعتهم.</p>
+<p>يعني الغدة الصماء الرئيسية، لأن هرموناتها <span class="imp">بتتحكم في نشاط باقي الغدد الصماء</span>. عشان كده هي الـ master بتاعتهم.</p>
+<div class="focus"><b>ركز هنا:</b> لقب master endocrine gland وسببه من أهم ما يميز الغدة دي.</div>
 <p class="term" dir="ltr">Shape &amp; Size</p>
-<p>شكلها بيضاوي صغير، ووزنها حوالي 0.5 جرام بس. غدة صغيرة جدًا بس تأثيرها كبير.</p>
+<p>شكلها بيضاوي صغير، ووزنها حوالي <span class="imp">0.5 جرام</span> بس. غدة صغيرة جدًا بس تأثيرها كبير.</p>
 <p class="term" dir="ltr">Location</p>
 <p>مكانها جوه حفرة عظمية اسمها:</p>
 <p class="term" dir="ltr">Sella turcica</p>
 <p>والحفرة دي موجودة في جسم عظمة اسمها:</p>
 <p class="term" dir="ltr">Sphenoid bone</p>
 <p>يعني الغدة قاعدة محمية جوه تجويف في قاعدة الجمجمة.</p>
+<div class="focus"><b>ركز هنا:</b> مكان الغدة في الـ sella turcica جوه الـ sphenoid bone من أساسيات المحاضرة.</div>
 <p class="term" dir="ltr">Connection</p>
 <p>هي متوصلة من فوق بالـ hypothalamus عن طريق ساق اسمها:</p>
 <p class="term" dir="ltr">Pituitary stalk (infundibulum)</p>
@@ -126,7 +129,7 @@ window.lectureAI[1]=[
 <p class="term" dir="ltr">I. Anterior Lobe (Adenohypophysis)</p>
 <p>الفص الأمامي، وبيتكون من 3 أجزاء:</p>
 <p class="term" dir="ltr">Pars distalis</p>
-<p>ده أكبر جزء في الفص الأمامي.</p>
+<p>ده <span class="imp">أكبر جزء</span> في الفص الأمامي.</p>
 <p class="term" dir="ltr">Pars intermedia</p>
 <p>ده الجزء اللي في النص، وبيفصله عن الـ pars distalis شق اسمه:</p>
 <p class="term" dir="ltr">Hypophyseal cleft</p>
@@ -144,7 +147,7 @@ window.lectureAI[1]=[
 <p class="term" dir="ltr">Figure 1: Parts of pituitary gland</p>
 <p>الرسمة دي بتوضح أجزاء الغدة اللي لسه قايلينها في الصفحة اللي فاتت، فبص عليها وانت بتفتكر التقسيمة: قدام الفص الأمامي بأجزائه التلاتة، وورا الفص الخلفي، والساق طالعة لفوق ناحية المخ.</p>
 <p class="term" dir="ltr">3) Anatomical Relations</p>
-<p>يعني إيه؟ يعني الغدة محاطة بإيه من كل ناحية. دي من أهم أجزاء المحاضرة، لأن العلاقات دي هي اللي بتفسر الأعراض لما الغدة تكبر أو يحصل فيها ورم.</p>
+<p>يعني إيه؟ يعني الغدة محاطة بإيه من كل ناحية. دي <span class="imp">من أهم أجزاء المحاضرة</span>، لأن العلاقات دي هي اللي بتفسر الأعراض لما الغدة تكبر أو يحصل فيها ورم.</p>
 <p class="term" dir="ltr">Anterior</p>
 <p>من قدام:</p>
 <p class="term" dir="ltr">Tuberculum sellae</p>
@@ -156,7 +159,8 @@ window.lectureAI[1]=[
 <p class="term" dir="ltr">Diaphragma sellae</p>
 <p>ده غشاء بيغطي الغدة من فوق زي سقف ليها، والساق بتعدي منه.</p>
 <p class="term" dir="ltr">Optic chiasma</p>
-<p>ده مكان تقاطع ألياف العصب البصري بتاع العينين. خلي بالك من العلاقة دي كويس، لأنها مفتاح الـ clinical note اللي جاية في الصفحة الجاية.</p>
+<p>ده مكان تقاطع ألياف العصب البصري بتاع العينين. <span class="imp">خلي بالك من العلاقة دي كويس</span>، لأنها مفتاح الـ clinical note اللي جاية في الصفحة الجاية.</p>
+<div class="focus"><b>ركز هنا:</b> الـ optic chiasma فوق الغدة على طول — العلاقة دي هتفسر عرض مهم في الصفحة الجاية.</div>
 <p class="term" dir="ltr">Inferior</p>
 <p>من تحت:</p>
 <p class="term" dir="ltr">Sella turcica</p>
@@ -189,7 +193,8 @@ window.lectureAI[1]=[
 <p class="term" dir="ltr">Crossing nasal fibers of the retina</p>
 <p>والنتيجة حالة اسمها:</p>
 <p class="term" dir="ltr">Bitemporal hemianopia</p>
-<p>يعني المريض يفقد الرؤية الجانبية الطرفية من الناحيتين، كأنه شايف اللي قدامه بس ومش شايف اللي على جنبه.</p>
+<p>يعني المريض <span class="imp">يفقد الرؤية الجانبية الطرفية من الناحيتين</span>، كأنه شايف اللي قدامه بس ومش شايف اللي على جنبه.</p>
+<div class="focus"><b>ركز هنا:</b> ورم الغدة يضغط لفوق على الـ optic chiasma فيعمل bitemporal hemianopia — دي أهم clinical note في المحاضرة.</div>
 <p>شفت العلاقة؟ عشان كده حفظ العلاقات مش حفظ وخلاص، هو اللي بيفسر العرض.</p>
 <p class="term" dir="ltr">5) Blood Supply of Pituitary Gland</p>
 <p>يعني الدم اللي بيغذي الغدة جاي منين ورايح فين:</p>
@@ -204,7 +209,7 @@ window.lectureAI[1]=[
 <p class="term" dir="ltr">Hypophyseal veins</p>
 <p>وبيروح على الـ cavernous sinuses اللي على جنب الغدة.</p>
 <p class="term" dir="ltr">6) Dual Control Mechanisms of Hypothalamus</p>
-<p>يعني الـ hypothalamus بيتحكم في الغدة بطريقتين مختلفتين، ودي فكرة مهمة جدًا: طريقة بالدم للفص الأمامي، وطريقة بالأعصاب للفص الخلفي.</p>
+<p>يعني الـ hypothalamus بيتحكم في الغدة <span class="imp">بطريقتين مختلفتين</span>، ودي فكرة مهمة جدًا: <span class="imp">طريقة بالدم للفص الأمامي، وطريقة بالأعصاب للفص الخلفي</span>.</p>
 <p class="term" dir="ltr">1. Vascular Route: Hypothalamo-Hypophyseal Portal System</p>
 <p>دي الطريقة الأولى، وبتتحكم في الفص الأمامي. امشِ معايا خطوة خطوة:</p>
 <p>أول حاجة، الـ superior hypophyseal arteries بيعملوا شبكة شعيرات دموية أولى اسمها:</p>
@@ -219,6 +224,7 @@ window.lectureAI[1]=[
 <p class="term" dir="ltr">Secondary capillary plexus</p>
 <p>والشبكة التانية دي بتحاوط حبال الخلايا اللي بتفرز الهرمونات في الفص الأمامي، فتوصلها عوامل التحكم مباشرة من غير ما تلف في الجسم كله.</p>
 <p>يعني من الآخر: الـ hypothalamus بيبعت أوامره للفص الأمامي عن طريق الدم، في طريق مختصر خاص.</p>
+<div class="focus"><b>ركز هنا:</b> ترتيب الـ portal system: primary plexus ثم portal veins ثم secondary plexus.</div>
 <div class="save"><b>احفظها كده:</b><br>ورم الغدة يضغط لفوق على الـ optic chiasma فيعمل bitemporal hemianopia.<br>الدم جاي من superior وinferior hypophyseal arteries، وبيتصرف على الـ cavernous sinus.<br>التحكم في الفص الأمامي بالدم عن طريق الـ portal system.</div>`},
 {page:5,title:'Nervous Route + Figure 3 + Development',html:`
 <p class="term" dir="ltr">2. Nervous Route: Hypothalamo-Hypophyseal Tract</p>
@@ -237,12 +243,13 @@ window.lectureAI[1]=[
 <p>هناك، المحاور بتخلص في نهايات عصبية الهرمونات بتتخزن فيها، والنهايات دي اسمها:</p>
 <p class="term" dir="ltr">Herring bodies</p>
 <p>والهرمونات بتفضل متخزنة لحد ما تيجي إشارة عصبية، فتطلع مرة واحدة على شبكة الشعيرات الدموية العامة وتروح للجسم كله.</p>
-<p>يعني الفص الخلفي مش بيصنع الهرمونات دي، هو بيخزنها ويطلعها بس، والتصنيع بيحصل فوق في الـ hypothalamus.</p>
+<p>يعني الفص الخلفي <span class="imp">مش بيصنع الهرمونات دي، هو بيخزنها ويطلعها بس</span>، والتصنيع بيحصل فوق في الـ hypothalamus.</p>
+<div class="focus"><b>ركز هنا:</b> الـ oxytocin والـ ADH بيتصنعوا في الـ hypothalamus ويتخزنوا في Herring bodies في الفص الخلفي.</div>
 <p>وفي نص الصفحة رسمة اسمها:</p>
 <p class="term" dir="ltr">Figure 3: The main systems controlling the endocrine secretory activities of the pituitary gland</p>
 <p>الرسمة دي بتلخص الطريقتين مع بعض: طريقة الدم للفص الأمامي، وطريقة الأعصاب للفص الخلفي.</p>
 <p class="term" dir="ltr">7) Development of Pituitary Gland</p>
-<p>يعني الغدة دي اتكونت إزاي في الجنين. أصلها من طبقة اسمها ectoderm، بس الغريب إنها جاية من مصدرين مختلفين:</p>
+<p>يعني الغدة دي اتكونت إزاي في الجنين. أصلها من طبقة اسمها ectoderm، بس الغريب إنها <span class="imp">جاية من مصدرين مختلفين</span>:</p>
 <p class="term" dir="ltr">1. Adenohypophysis (Anterior Lobe)</p>
 <p>الفص الأمامي بيتكون من جيب اسمه:</p>
 <p class="term" dir="ltr">Rathke’s pouch</p>
@@ -265,7 +272,7 @@ window.lectureAI[1]=[
 <p class="term" dir="ltr">8) Congenital Anomalies</p>
 <p>يعني العيوب الخلقية اللي ممكن تحصل في تكوين الغدة:</p>
 <p class="term" dir="ltr">Congenital absence of pituitary gland</p>
-<p>يعني الغدة مش موجودة أصلًا من الولادة، ودي حالة مش متوافقة مع الحياة.</p>
+<p>يعني الغدة مش موجودة أصلًا من الولادة، ودي حالة <span class="imp">مش متوافقة مع الحياة</span>.</p>
 <p>ليه؟ لأن الطفل اللي مولود من غير فص أمامي، الغدد اللي الفص ده بيتحكم فيها هتكون مش مكتملة النمو، وهي:</p>
 <p class="term" dir="ltr">Adrenals</p>
 <p class="term" dir="ltr">Thyroid</p>
@@ -279,5 +286,6 @@ window.lectureAI[1]=[
 <p class="term" dir="ltr">Craniopharyngioma</p>
 <p>ده ورم بيطلع من بقايا جنينية من جيب Rathke’s pouch، وبيكون موجود في منطقة اسمها basisphenoid.</p>
 <p>شفت إزاي؟ كل عيب خلقي هنا راجع لخطوة من خطوات التكوين اللي لسه شارحينها.</p>
+<div class="focus"><b>ركز هنا:</b> فرّق بين pharyngeal pituitary (فشل انفصال Rathke’s pouch) وcraniopharyngioma (ورم من بقاياه).</div>
 <div class="save"><b>احفظها كده:</b><br>غياب الغدة مش متوافق مع الحياة، ونقص هرمون النمو يعمل dwarfism.<br>الـ pharyngeal pituitary من فشل انفصال Rathke’s pouch، والـ craniopharyngioma من بقاياه.</div>`}
 ];
