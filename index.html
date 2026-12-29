@@ -418,7 +418,7 @@ function finishPrep(){if(!timer||timer.phase!=='prep')return;const now=Date.now(
 function finishTimer(){if(!timer)return;const now=Date.now(),p=phaseMs(timer,now);if(timer.pauseStartMs)timer.pauses.push({start:timer.pauseStartMs,end:now});
 const pauseMs=timer.pauses.reduce((a,x)=>a+(x.end-x.start),0);
 const s={id:Date.now(),lecture:timer.lecture,mode:timer.phase==='revision'?'revision':'study',prepMs:p.prep,actualMs:p.actual,totalMs:p.total,pauses:timer.pauses,pauseMs,startedAtMs:timer.startedAtMs,finishedAtMs:now,date:cairoDate(now)};
-sessions.unshift(s);summary=s;timer=null;confirmAction='';saveTimer();timerPage()}
+sessions.unshift(s);summary=s;const _n=parseInt(String(timer.lecture).match(/\d+/)?.[0]);const _l=lectureData.find(x=>x.n===_n);if(_l){progress[_l.id]=progress[_l.id]||{};if(s.mode==='revision')progress[_l.id].reviewed=true;else progress[_l.id].studied=true;saveProgress()}timer=null;confirmAction='';saveTimer();timerPage()}
 function resetTimer(){if(!timer)return;timer.prepMs=0;timer.actualMs=0;timer.pauses=[];timer.lastPauseMs=0;timer.pauseStartMs=null;timer.running=true;timer.segmentStartMs=Date.now();timer.startedAtMs=Date.now();timer.lapBaseMs=0;timer.lapCount=0;timer.lapDurationsMs=[];confirmAction='';saveTimer();timerPage()}
 function lapTimer(){if(!timer)return;const cur=currentLapMs(timer);if(cur<1000)return;timer.lapDurationsMs.push(cur);const p=phaseMs(timer);timer.lapBaseMs=timer.phase==='prep'?p.prep:p.actual;timer.lapCount++;saveTimer();timerPage()}
 function timerPage(){clearInterval(tick);
