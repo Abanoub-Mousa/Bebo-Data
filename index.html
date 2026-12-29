@@ -82,6 +82,7 @@ main{padding-bottom:150px!important}
 .voice-card p{margin:0 0 14px;color:#aaa;line-height:1.8;font-weight:700}
 .voice-card audio{width:100%}
 .voice-dl{display:inline-block;margin-top:12px;background:#1b1b1f;border:1px solid #333;border-radius:999px;padding:9px 16px;font-weight:900}
+.ai-page{background:#121214;border:1px solid #2a2a30;border-right:4px solid #a3e635;border-radius:20px;padding:16px;margin-bottom:14px;line-height:1.95}.ai-page h3{margin:0 0 10px;color:#a3e635;font-size:18px}.ai-page h4{margin:16px 0 6px;color:#facc15;font-size:16px}.ai-page p{margin:6px 0}.ai-page .term{text-align:left;font-weight:900;color:#fff;margin:10px 0 2px}.ai-page .save{background:#101a08;border:1px solid #a3e635;border-radius:16px;padding:12px 14px;margin-top:16px;line-height:1.9}
 </style>
 </head>
 <body>
@@ -146,7 +147,11 @@ if(b.dataset.tab==='file')panel.innerHTML=`<a class="card" style="--c:${s.color}
 else if(b.dataset.tab==='3D'){const m=models3D.find(x=>x.id===lectureModel[l.n]);panel.innerHTML=`<h3 dir="ltr" style="text-align:left;margin:2px 0 12px">${m.title}</h3><div id="modelBox"></div>`;renderModelViewer(document.getElementById('modelBox'),m)}
 else if(b.dataset.tab==='مصادر الشرح'){const srcs=lectureSources[l.n]||[];panel.innerHTML=srcs.length?srcs.map(x=>`<a class="card" style="--c:${s.color};margin-bottom:10px" href="${x.url}" target="_blank" rel="noopener"><h3>${x.title}</h3><p>${x.desc||'مصدر شرح للمحاضرة دي'}</p></a>`).join(''):'<div class="empty">لسه ما اتضافتش مصادر شرح للمحاضرة دي</div>'}
 else if(b.dataset.tab==='شرح بال voice'){const v=lectureVoice[l.n];panel.innerHTML=v?`<div class="voice-card"><h3>🎙 شرح بال voice — L${l.n}</h3><p>تسجيل المحاضرة الصوتي، اسمعه من هنا على طول.</p><audio controls preload="metadata" src="${v}"></audio><br><a class="voice-dl" href="${v}" download>⬇ تحميل الـvoice</a></div>`:'<div class="empty">لسه ما اتضافش voice للمحاضرة دي</div>'}
+else if(b.dataset.tab==='شرح بال AI'){panel.innerHTML='<div class="empty">بنحمّل الشرح...</div>';loadAIExplanation(l.n,panel)}
 else panel.innerHTML=`<div class="empty">قسم ${b.dataset.tab} جاهز، وهنضيف محتوى المحاضرة هنا.</div>`})}
+function loadAIExplanation(n,panel){const render=()=>{const pages=(window.lectureAI||{})[n];panel.innerHTML=pages&&pages.length?pages.map(x=>`<section class="ai-page"><h3>صفحة ${x.page} — ${x.title}</h3>${x.html}</section>`).join(''):'<div class="empty">لسه ما اتضافش شرح بال AI للمحاضرة دي</div>'};
+if((window.lectureAI||{})[n]){render();return}
+const sc=document.createElement('script');sc.src='explanations/L'+n+'.js';sc.onload=render;sc.onerror=render;document.head.appendChild(sc)}
 /* ===== 3D Models (BodyParts3D / Z-Anatomy / Human Reference Atlas) ===== */
 const models3D=[
 {id:'endocrine',title:'The endocrine glands',lecture:1,desc:'الغدد الصماء كلها في موديل واحد',credit:'BodyParts3D © DBCLS (CC BY 4.0) · Z-Anatomy (CC BY-SA 4.0)'},
