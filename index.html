@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ANU3 Data</title>
+<title>Bebo Data</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070708"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -123,7 +123,7 @@ function saveProgress(){localStorage.setItem('bebo-data-progress',JSON.stringify
 function lectures(s){return lectureData.filter(l=>l.subject===s.name)}
 function totalLectures(){return lectureData.length}
 function doneCount(){return lectureData.filter(l=>progress[l.id]?.studied).length}
-function header(){return `<div class="top"><div class="logo">ANU3 <span>Data</span></div><div class="pill">ERD Block</div></div>`}
+function header(){return `<div class="top"><div class="logo">Bebo <span>Data</span></div><div class="pill">ERD Block</div></div>`}
 function subjectSquare(s){const ls=lectures(s),done=ls.filter(l=>progress[l.id]?.studied).length;return `<a class="subject" style="--c:${s.color}" href="#/subject/${encodeURIComponent(s.name)}"><h3>${s.short}</h3><p dir="ltr"><span class="done-num">${done}</span> / ${ls.length}</p></a>`}
 function home(){const total=totalLectures(),done=doneCount(),left=total-done,pct=total?Math.round(done/total*100):0;
 app.innerHTML=header()+`<section class="achievement"><div class="achievement-top"><div><small>تقدمك في البلوك</small><div class="pct">${pct}%</div></div><div class="ring" style="background:conic-gradient(#a3e635 ${pct}%,#333 0)"><div dir="ltr">${done}/${total}</div></div></div><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div><div class="achievement-nums"><div><b>${total}</b><span>الكل</span></div><div><b style="color:#a3e635">${done}</b><span>ذاكرت</span></div><div><b style="color:#ff2e3e">${left}</b><span>فاضللك</span></div></div></section>
@@ -523,7 +523,7 @@ app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><secti
 <label>كود الإدارة السري</label>
 <input id="adminSecret" type="password" value="${savedSecret.replace(/"/g,'&quot;')}" placeholder="ADMIN_SECRET" oninput="localStorage.setItem('bebo-data-admin-secret',this.value)" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
 <label>عنوان الإشعار</label>
-<input id="adminTitle" type="text" value="${savedTitle.replace(/"/g,'&quot;')}" placeholder="ANU3 Data 🔔" oninput="localStorage.setItem('bebo-data-admin-title',this.value)" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
+<input id="adminTitle" type="text" value="${savedTitle.replace(/"/g,'&quot;')}" placeholder="Bebo Data 🔔" oninput="localStorage.setItem('bebo-data-admin-title',this.value)" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
 <label>نص الإشعار</label>
 <textarea id="adminBody" rows="3" oninput="localStorage.setItem('bebo-data-admin-body',this.value)" style="width:100%;padding:12px;margin:8px 0 16px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">${savedBody.replace(/</g,'&lt;')}</textarea>
 <label>معاد الإرسال (اختياري، سيبه فاضي للإرسال دلوقتي)</label>
@@ -532,7 +532,7 @@ app.innerHTML=header()+`<a class="back" href="#/">← الرئيسية</a><secti
 <p class="notif-note" id="adminNote"></p></div>`}
 async function sendAdminNotification(){const note=document.getElementById('adminNote');
 const secret=document.getElementById('adminSecret').value.trim();
-const title=document.getElementById('adminTitle').value.trim()||'ANU3 Data 🔔';
+const title=document.getElementById('adminTitle').value.trim()||'Bebo Data 🔔';
 const body=document.getElementById('adminBody').value.trim();
 const at=document.getElementById('adminAt').value;
 if(!secret){note.textContent='حط كود الإدارة السري الأول.';return}
