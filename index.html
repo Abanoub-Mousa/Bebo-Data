@@ -137,7 +137,7 @@ app.innerHTML=header()+`<a class="back" href="#/subject/${encodeURIComponent(s.n
 <p dir="ltr" style="text-align:left;color:#bbb;font-weight:800;line-height:1.7">${l.title}<br><span style="color:#888">${s.short} · Week ${l.week}</span></p>
 <div class="actions">${[['studied','ذاكرتها'],['reviewed','راجعتها'],['solved','حليتها']].map(([k,t])=>`<button class="action ${progress[l.id][k]?'on':''}" data-k="${k}">${progress[l.id][k]?'✓ ':''}${t}</button>`).join('')}</div>
 <button class="timer-lecture-btn" onclick="openTimerForLecture(${l.n})">⏱ Timer — ابدأ مذاكرة المحاضرة دي</button>
-<div class="tabs">${['file','مصادر الشرح',...(lectureModel[l.n]?['3D']:[]),'الأسئلة','الكاردز','شرح بال AI','voice المحاضرة'].map((t,i)=>`<button class="tab ${i==0?'active':''}" data-tab="${t}">${t==='3D'?'3D model':t}</button>`).join('')}</div>
+<div class="tabs">${['file','مصادر الشرح','شرح بال voice','شرح بال AI',...(lectureModel[l.n]?['3D']:[]),'الأسئلة','الكاردز'].map((t,i)=>`<button class="tab ${i==0?'active':''}" data-tab="${t}">${t==='3D'?'3D model':t}</button>`).join('')}</div>
 <div id="panel"><a class="card" style="--c:${s.color}" href="${l.file}" target="_blank"><h3>file</h3><p>افتح ملف المحاضرة L${l.n} لوحده.</p></a></div><div id="modal"></div>`;
 document.querySelectorAll('.action').forEach(b=>b.onclick=()=>{progress[l.id][b.dataset.k]=!progress[l.id][b.dataset.k];saveProgress();lecturePage(n)});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
@@ -145,7 +145,7 @@ const panel=document.getElementById('panel');stopModelViewer();
 if(b.dataset.tab==='file')panel.innerHTML=`<a class="card" style="--c:${s.color}" href="${l.file}" target="_blank"><h3>file</h3><p>افتح ملف المحاضرة L${l.n} لوحده.</p></a>`;
 else if(b.dataset.tab==='3D'){const m=models3D.find(x=>x.id===lectureModel[l.n]);panel.innerHTML=`<h3 dir="ltr" style="text-align:left;margin:2px 0 12px">${m.title}</h3><div id="modelBox"></div>`;renderModelViewer(document.getElementById('modelBox'),m)}
 else if(b.dataset.tab==='مصادر الشرح'){const srcs=lectureSources[l.n]||[];panel.innerHTML=srcs.length?srcs.map(x=>`<a class="card" style="--c:${s.color};margin-bottom:10px" href="${x.url}" target="_blank" rel="noopener"><h3>${x.title}</h3><p>${x.desc||'مصدر شرح للمحاضرة دي'}</p></a>`).join(''):'<div class="empty">لسه ما اتضافتش مصادر شرح للمحاضرة دي</div>'}
-else if(b.dataset.tab==='voice المحاضرة'){const v=lectureVoice[l.n];panel.innerHTML=v?`<div class="voice-card"><h3>🎙 voice المحاضرة L${l.n}</h3><p>تسجيل المحاضرة الصوتي، اسمعه من هنا على طول.</p><audio controls preload="metadata" src="${v}"></audio><br><a class="voice-dl" href="${v}" download>⬇ تحميل الـvoice</a></div>`:'<div class="empty">لسه ما اتضافش voice للمحاضرة دي</div>'}
+else if(b.dataset.tab==='شرح بال voice'){const v=lectureVoice[l.n];panel.innerHTML=v?`<div class="voice-card"><h3>🎙 شرح بال voice — L${l.n}</h3><p>تسجيل المحاضرة الصوتي، اسمعه من هنا على طول.</p><audio controls preload="metadata" src="${v}"></audio><br><a class="voice-dl" href="${v}" download>⬇ تحميل الـvoice</a></div>`:'<div class="empty">لسه ما اتضافش voice للمحاضرة دي</div>'}
 else panel.innerHTML=`<div class="empty">قسم ${b.dataset.tab} جاهز، وهنضيف محتوى المحاضرة هنا.</div>`})}
 /* ===== 3D Models (BodyParts3D / Z-Anatomy / Human Reference Atlas) ===== */
 const models3D=[
